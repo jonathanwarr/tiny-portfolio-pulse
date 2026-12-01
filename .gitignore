@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated output from the command-line version
+cli/raw.json
+cli/analysis.json
+cli/brief.html
+cli/reddit_firecrawl.json
+
+# No longer used by the web app
+api/data/analysis.json
+
+# macOS / Vercel
+.DS_Store
+.vercel

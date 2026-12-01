@@ -1,0 +1,8 @@
+# Only the web app is deployed: public/, api/, vercel.json
+.env
+.env.example
+cli/
+serve.py
+README.md
+__pycache__
+api/data/analysis.json
