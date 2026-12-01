@@ -1,6 +1,6 @@
 # Tiny Portfolio Pulse
 
-Reads this month's public App Store reviews and Reddit posts about Tiny's companies, and tells you which one needs attention and what to do about it.
+Reads the last 30 days of public App Store reviews and Reddit posts about Tiny's companies, and tells you which one needs attention and what to do about it.
 
 Built as a demo for Tiny. Press one button and get a one-page answer: who needs a look this week, why, and the next step.
 
