@@ -311,6 +311,7 @@ def handle_run(payload):
         return 500, {"error": f"Something went wrong: {type(e).__name__}"}
     result["notes"] = notes
     result["custom"] = bool(payload.get("app_store_url"))
+    result["has_app"] = result["custom"] or bool(COMPANIES.get(name, {}).get("app_store_ids"))
     result["ran_at"] = datetime.now(timezone.utc).isoformat()
     result["seconds"] = round(time.time() - started, 1)
     return 200, result

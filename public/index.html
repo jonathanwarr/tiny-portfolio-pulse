@@ -73,6 +73,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .stats-label{margin:0 0 8px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
 .stat{padding:0 14px;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border-left:0}
+.stat-note{grid-column:2 / -1;align-self:center;font-size:14px;color:var(--muted)}
 .stat-v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .stat-l{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
 .theme-note{font-size:13px;color:var(--muted);margin:-4px 0 12px}
@@ -164,13 +165,16 @@ function attention(c) {
 
 function reportBody(c) {
   const s = c.stats, none = (c.action || "").trim() === NO_ACTION;
-  const hasApp = s.app_store_reviews > 0;
-  const stats = [
+  const hasApp = c.has_app ?? s.app_store_reviews > 0;
+  const rated = s.app_store_reviews > 0;
+  const stats = hasApp ? [
     ["App Store reviews", s.app_store_reviews || 0],
     ["Reddit posts", s.reddit_posts || 0],
-    ["App Store rating", hasApp ? s.app_store_avg_rating.toFixed(2) + "★" : "—"],
-    ["1–2★ reviews", hasApp ? Math.round(100 * s.app_store_low_star_share) + "%" : "—"],
-  ];
+    ["App Store rating", rated ? s.app_store_avg_rating.toFixed(2) + "★" : "—"],
+    ["1–2★ reviews", rated ? Math.round(100 * s.app_store_low_star_share) + "%" : "—"],
+  ] : [["Reddit posts", s.reddit_posts || 0]];
+  const statsHTML = stats.map(([l, v]) => `<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`).join("")
+    + (hasApp ? "" : `<div class="stat stat-note">No app, so customer voice comes from Reddit.</div>`);
   const themed = c.themes.reduce((a, t) => a + t.count, 0);
   const themeNote = themed && themed < s.items_relevant
     ? `<p class="theme-note">These themes cover ${themed} of the ${s.items_relevant} reviews and posts. The rest were one-off comments.</p>` : "";
@@ -192,7 +196,7 @@ function reportBody(c) {
       <p>${esc(none ? "No complaint is big enough to act on. Keep monitoring." : c.action)}</p></div>
     <p class="reason">Why: ${esc(cap(c.status_reason))}.</p>
     <p class="h-small stats-label">Last ${S.windowDays} days</p>
-    <div class="stats">${stats.map(([l, v]) => `<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`).join("")}</div>
+    <div class="stats">${statsHTML}</div>
     <p class="h-small">What people are talking about</p>
     ${themeNote}
     <ul class="themes">${themes}</ul>
@@ -361,7 +365,7 @@ async function init() {
   $("howBody").innerHTML = r ? `
     <div class="how-grid">
       <div class="how-block"><h4>1 · Collect</h4><ul>
-        <li>Public App Store reviews, pulled live</li>
+        <li>App Store reviews, pulled live (for companies with an app)</li>
         <li>Reddit posts, from a recent snapshot via Firecrawl (Reddit blocks scripts that aren't logged in)</li>
         <li>Last ${S.windowDays} days, duplicates removed</li>
         <li>App Store numbers come from US reviews with written text, not the all-time rating</li>

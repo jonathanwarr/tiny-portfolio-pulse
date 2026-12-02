@@ -67,7 +67,7 @@ cli/                    The original command-line version (collect, analyze, ren
 
 - **Reddit is a snapshot.** Reddit blocks scripts that aren't logged in, and new API access now requires approval. Reddit posts were collected once through Firecrawl's Reddit providers. App Store data is live.
 - **App Store numbers are a 30-day snapshot.** They come from US reviews with written text, not the all-time rating. Reviewers who write tend to skew negative.
-- **One storefront, two sources.** US App Store and Reddit only.
+- **One storefront, two sources.** US App Store and Reddit only. AeroPress, Dribbble and Creative Market have no app, so their reports use Reddit alone.
 
 ## What's next
 
